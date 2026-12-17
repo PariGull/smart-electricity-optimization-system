@@ -10,7 +10,7 @@ const money=(v:number)=>"Rs. "+v.toLocaleString("en-PK",{minimumFractionDigits:2
 function allocate(appliances:Appliance[],periods:Period[],ascending:boolean){
  const matrix=appliances.map(()=>periods.map(()=>0));
  const remaining=periods.map(p=>p.capacity);
- const order=periods.map((_,i)=>i).sort((a,b)=>ascending?periods[a].tariff-periods[b].tariff:periods[b].tariff-periods[a]);
+ const order=periods.map((_,i)=>i).sort((a,b)=>ascending?periods[a].tariff-periods[b].tariff:periods[b].tariff-periods[a].tariff);
  for(let i=0;i<appliances.length;i++){
   let left=appliances[i].energy;
   for(const j of order){const take=Math.min(left,remaining[j]);matrix[i][j]=take;remaining[j]-=take;left-=take;if(left<1e-9)break;}
