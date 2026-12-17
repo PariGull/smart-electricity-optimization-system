@@ -1,0 +1,4 @@
+Period,Tariff (Rs/kWh),Maximum energy (kWh)
+Off-peak,20,3
+Shoulder,35,2
+Peak,50,2
